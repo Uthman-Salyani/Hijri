@@ -1,0 +1,47 @@
+name: HijriCalendar
+options:
+  bundleIdPrefix: com.example.hijricalendar
+  deploymentTarget:
+    iOS: "15.0"
+
+targets:
+  HijriCalendar:
+    type: application
+    platform: iOS
+    sources:
+      - path: iosApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.hijricalendar
+        INFOPLIST_FILE: iosApp/Info.plist
+        CODE_SIGN_ENTITLEMENTS: iosApp/iosApp.entitlements
+        FRAMEWORK_SEARCH_PATHS:
+          - $(inherited)
+          - $(SRCROOT)/../composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+        OTHER_LDFLAGS:
+          - $(inherited)
+          - -framework ComposeApp
+    preBuildScripts:
+      - name: Compile Kotlin Multiplatform Framework
+        script: |
+          cd "$SRCROOT/.."
+          ./gradlew :composeApp:embedAndSignAppleFrameworkForXcode
+    dependencies:
+      - target: HijriWidgetExtension
+
+  HijriWidgetExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: HijriWidgetExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.hijricalendar.widget
+        INFOPLIST_FILE: HijriWidgetExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: HijriWidgetExtension/HijriWidgetExtension.entitlements
+        FRAMEWORK_SEARCH_PATHS:
+          - $(inherited)
+          - $(SRCROOT)/../composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+        OTHER_LDFLAGS:
+          - $(inherited)
+          - -framework ComposeApp

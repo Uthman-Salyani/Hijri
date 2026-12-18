@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hijri Calendar</string>
+    <string name="widget_todays_date_is">Today\'s Date is:</string>
+    <string name="widget_empty_state">Set a date in the app</string>
+    <string name="widget_confirm_moon">Confirm moon</string>
+</resources>
