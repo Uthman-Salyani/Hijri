@@ -14,6 +14,7 @@ import com.example.hijricalendar.R
 import com.example.hijricalendar.data.CalendarRepository
 import com.example.hijricalendar.data.HijriMonths
 import com.example.hijricalendar.platform.AndroidAppBridge
+import com.example.hijricalendar.ui.lunarPhaseLabel
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -83,6 +84,9 @@ class HijriWidgetProvider : AppWidgetProvider() {
 
             val state = CalendarRepository.shared.refresh(triggerSideEffects = false)
             val hijriDate = state.currentDate
+            views.setImageViewBitmap(R.id.widget_skyline, WidgetArt.skylineBitmap(900, 330))
+            views.setImageViewBitmap(R.id.widget_moon, WidgetArt.moonBitmap(hijriDate?.day ?: 1, 256))
+            views.setTextViewText(R.id.widget_phase_label, if (hijriDate != null) lunarPhaseLabel(hijriDate.day) else "")
 
             val minWidthDp = appWidgetManager.getAppWidgetOptions(appWidgetId)
                 .getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
